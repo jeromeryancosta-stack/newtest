@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famous Dave's Indy progress board</title>
+<meta name="claude:search" content="A restaurant general manager's progress board in black, red and tan barbecue-shack style. Shows where hiring, training, food cost and catering stand, with a checklist per area where each task is marked open, in progress or done, plus upcoming dates. Also a GM dashboard, store tracker or to-do board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rye&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style id="css">
+:root{--ink:#141414;--red:#c8102e;--tan:#c9a36b;--ltan:#efe2c8;--cream:#fbf6ec;--note:#3a3330}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:14px 0 0}
+.band{border:2px solid var(--tan);padding:16px 20px 18px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between}
+.kicker{font:400 16px Rye,Georgia,serif;color:var(--tan);margin:0 0 4px}
+.kicker b{color:var(--red);font-weight:400}
+h1{font:400 clamp(32px,6vw,52px)/1.05 "Alfa Slab One",Georgia,serif;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.fields{display:flex;flex-direction:column;gap:2px;font:700 13px Archivo,sans-serif;color:var(--tan);text-transform:uppercase;text-align:right}
+.stripe{height:8px;background:var(--red);margin-top:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:2px solid var(--red);font-size:14px}
+.key .ico{width:20px;height:20px}
+.key span{display:flex;gap:6px;align-items:center}
+#save{margin-left:auto;font-weight:700;color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding:24px 0 8px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+h2{font:400 26px/1.1 "Alfa Slab One",Georgia,serif;margin:0 0 6px}
+.lead{margin:0 0 16px;max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:2px solid var(--ink)}
+.tile{padding:14px 14px 12px;border-right:1px solid var(--tan);border-bottom:1px solid var(--tan);background:#fff}
+.tile:nth-child(even){background:var(--cream)}
+.tile .n{font:400 40px/1 "Alfa Slab One",Georgia,serif;color:var(--red)}
+.tile .l{font-weight:800;margin-top:6px}
+.tile .s{font-size:14px;color:var(--note)}
+.meter{margin-top:16px}
+.meter .bar{height:22px;border:2px solid var(--ink);background:#fff}
+.meter .fill{height:100%;background:var(--red);transition:width .3s}
+.meter p{margin:6px 0 0;font-weight:700}
+.panel{border:2px solid var(--ink)}
+.ph{background:var(--red);color:#fff;font:400 17px "Alfa Slab One",Georgia,serif;padding:8px 14px;text-transform:uppercase}
+.ph i{color:var(--ltan);font-style:normal}
+.pb{padding:14px}
+.chart .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:10px 0}
+.chart .wk{font-weight:700;font-size:14px}
+.chart .track{background:var(--cream);border:1px solid var(--tan);height:30px}
+.chart .b{height:100%;background:var(--ink);display:flex;align-items:center;justify-content:flex-end;padding:0 8px;color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.chart .row.last .b{background:var(--red)}
+.chart .row.wide .b{justify-content:flex-start}
+.chart small{display:block;font-size:13px;color:var(--note)}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--tan)}
+.dates li:last-child{border-bottom:0}
+.dates b{white-space:nowrap;font:400 15px "Alfa Slab One",Georgia,serif;color:var(--red)}
+.side{display:grid;gap:20px;align-content:start}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;padding:20px 0 8px}
+.sec{border:2px solid var(--ink);align-self:start}
+.sh{display:flex;align-items:stretch}
+.sh .lab{background:var(--ink);color:var(--tan);font:400 15px "Alfa Slab One",Georgia,serif;padding:8px 12px;text-transform:uppercase;display:flex;align-items:center}
+.sh .grp{flex:1;background:var(--red);color:#fff;font:400 15px "Alfa Slab One",Georgia,serif;padding:8px 12px;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sh .grp i{color:var(--ltan);font-style:normal}
+.sh .cnt{font:700 13px Archivo,sans-serif;text-transform:none;white-space:nowrap}
+ul.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px 8px 6px;border-top:1px solid var(--tan);background:#fff}
+.items li:nth-child(even){background:var(--cream)}
+.items li.done .t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.st{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer;display:grid;place-items:center}
+.st:focus-visible,.x:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ico{width:30px;height:30px;display:block}
+.t{font-weight:800;display:block;padding-top:9px}
+.d{display:block;font-size:14px;color:var(--note);margin-top:2px}
+.due{font-size:13px;font-weight:700;padding-top:11px;white-space:nowrap;text-align:right}
+.due.late{color:var(--red)}
+.x{border:0;background:none;color:var(--red);font:800 20px Archivo,sans-serif;width:44px;height:44px;cursor:pointer;margin-top:-2px}
+form.add{display:flex;gap:8px;padding:10px;border-top:1px solid var(--tan);background:var(--ltan)}
+form.add input{flex:1;font:16px Archivo,sans-serif;padding:8px 10px;border:2px solid var(--ink);background:#fff;min-height:44px}
+form.add input[type=date]{flex:0 0 auto;width:10.5em}
+button.go{font:700 15px Archivo,sans-serif;background:var(--ink);color:#fff;border:0;padding:0 16px;min-height:44px;cursor:pointer}
+@media(max-width:520px){form.add{flex-wrap:wrap}form.add input[type=text]{flex-basis:100%}}
+footer{border-top:2px solid var(--red);margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 20px 28px;align-items:center}
+.src{font-size:13px;color:var(--note);max-width:80ch}
+.sig{font:400 20px Rye,Georgia,serif;color:var(--red);white-space:nowrap}
+#inst{font:700 15px Archivo,sans-serif;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:0 14px;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.meter .fill{transition:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="application/json" id="state">{"updated":"2026-12-31T18:00:00Z","items":[
+{"id":"h1","sec":"hire","t":"Submit ADP interview feedback for Dec 29–30","d":"15 forms waiting: Jania McChristian, Chris Lindsey, Camoree Ingram, Jerry Jefferson Sr., Seimon Adhanom, Robert Ware, Domunick Gunn, James Maxwell, Dewayne Link Jr, Bryanna Robertson, Tyiana Johnson, Marvin East, Malachi Mitchell, Damon Cheairs, Joseph Ardelean","due":"2027-01-02","st":"open"},
+{"id":"h2","sec":"hire","t":"Run the Jan 1 interviews, 2:30–6:30 PM","d":"9 people: James Armstrong Jr., Lamont Browning, Ty Sisk, Jerry Debacher, Kero Rezk, Nate Hutchison (Cook and Prep, likely one talk), William Baker, Latessio Walker, Ashley Young. Three slots are double-booked.","due":"2027-01-01","st":"open"},
+{"id":"h3","sec":"hire","t":"Pick hires for Cook (#26-323) and Prep Cook (#26-1384)","d":"","due":"2027-01-03","st":"open"},
+{"id":"h4","sec":"hire","t":"Start ADP onboarding for the new hires","d":"","due":"2027-01-08","st":"open"},
+{"id":"h5","sec":"hire","t":"Confirm December onboarding is finished","d":"Ellyana, Kiarah Smartt (Cashier), Tania Aca Martinez (Shift Lead FOH). Started the week of Dec 14.","due":"","st":"open"},
+{"id":"t1","sec":"train","t":"Corey McGinty","d":"BBQ Holdings Compliance, New Hire Orientation","due":"2026-12-29","st":"open"},
+{"id":"t2","sec":"train","t":"Jose Diego","d":"BBQ Holdings Compliance, New Hire Orientation","due":"2026-12-29","st":"open"},
+{"id":"t3","sec":"train","t":"Ashley Castro","d":"BBQ Holdings Compliance, New Hire Orientation","due":"2026-12-29","st":"open"},
+{"id":"t4","sec":"train","t":"Ardrees Prather","d":"BBQ Holdings Compliance, BOH","due":"2026-12-29","st":"open"},
+{"id":"t5","sec":"train","t":"Jajuan Bailey","d":"BOH","due":"2026-12-29","st":"open"},
+{"id":"t6","sec":"train","t":"Chynna Reeves","d":"New Hire Orientation, Safe Alcohol Service","due":"2026-12-29","st":"open"},
+{"id":"t7","sec":"train","t":"Kyree Hayes: Safe Alcohol Service renewal","d":"","due":"2027-01-20","st":"open"},
+{"id":"t8","sec":"train","t":"Brie Hull, Daisha Pierce, Trina King: Safe Alcohol Service renewals","d":"","due":"2027-01-21","st":"open"},
+{"id":"t9","sec":"train","t":"Training list and Safe Alcohol study sheet sent to the store","d":"Dec 30","due":"","st":"done"},
+{"id":"f1","sec":"food","t":"Work the store fixes on page 4 of the 12/21–12/27 review","d":"Food ran 32.1% actual vs 29.0% theoretical","due":"2027-01-03","st":"open"},
+{"id":"f2","sec":"food","t":"Get Rich & Sassy PC cups linked to a recipe","d":"$437 of the 12/14–12/20 gap, corporate fix","due":"","st":"open"},
+{"id":"f3","sec":"food","t":"Track down the brisket shortage","d":"About 30 lb short ($306) the week of 12/14–12/20","due":"","st":"open"},
+{"id":"f4","sec":"food","t":"Fix the mashed potato, corn and fryer oil setup","d":"Still pulling wrong usage in CrunchTime","due":"","st":"open"},
+{"id":"f5","sec":"food","t":"Monday inventory count","d":"5 AM to noon, then the variance review","due":"2027-01-04","st":"open"},
+{"id":"f6","sec":"food","t":"Truck and Ed Don order guides rebuilt","d":"Dec 19–20","due":"","st":"done"},
+{"id":"c1","sec":"cater","t":"Business-card contact list cleaned for January","d":"22 contacts, 16 ready to email","due":"","st":"done"},
+{"id":"c2","sec":"cater","t":"Fix 6 contacts before sending","d":"No email: Jason Breaux, Kristen Heitman. Call instead: Casey Delcoco, Matthew Lemmons. Check the domain: Melissa Curtis, Tereissa Sauer.","due":"2027-01-04","st":"open"},
+{"id":"c3","sec":"cater","t":"Email the 16 ready contacts, 4–5 a week","d":"Starts the week of Jan 4","due":"2027-01-29","st":"open"},
+{"id":"c4","sec":"cater","t":"Pull past big catering orders from Monkey and call the top 5","d":"Win back anyone who hasn't ordered in 6+ months","due":"","st":"open"},
+{"id":"c5","sec":"cater","t":"Beat last year's Period 2 catering: $10,246","d":"Period 2 runs Jan 4 to Jan 31","due":"2027-01-31","st":"open"},
+{"id":"a1","sec":"admin","t":"Period 2 manager schedule sent","d":"Jan 4 to Jan 31","due":"","st":"done"},
+{"id":"a2","sec":"admin","t":"Close out the muffin oven repair with E&M","d":"Reported Dec 14","due":"","st":"open"},
+{"id":"a3","sec":"admin","t":"Check with Brie on the Monkey code red","d":"Open since Dec 14","due":"","st":"open"},
+{"id":"a4","sec":"admin","t":"Write an outline of each manager's role and daily expectations","d":"Frees up your office time","due":"","st":"open"}
+]}</script>
+<script id="app">
+{
+const SECS=[
+ {k:"hire",lab:"Crew",grp:"Hiring"},
+ {k:"train",lab:"Crew",grp:"Training"},
+ {k:"food",lab:"Kitchen",grp:"Food cost"},
+ {k:"cater",lab:"Sales",grp:"Catering"},
+ {k:"admin",lab:"Store",grp:"Admin & repairs"}
+];
+const WEEKS=[
+ {wk:"12/07–12/13",over:2700,pts:"6.97 pts"},
+ {wk:"12/14–12/20",over:879,pts:"1.73 pts"},
+ {wk:"12/21–12/27",over:1291,pts:"3.16 pts · 32.1% vs 29.0%"}
+];
+const DATES=[
+ {d:"Fri Jan 1",t:"9 cook and prep cook interviews, 2:30–6:30 PM"},
+ {d:"Mon Jan 4",t:"Period 2 starts. Inventory 5 AM to noon."},
+ {d:"Wed Jan 20",t:"Kyree Hayes, Safe Alcohol renewal"},
+ {d:"Thu Jan 21",t:"Brie, Daisha and Trina, Safe Alcohol renewals"},
+ {d:"Sun Jan 31",t:"Period 2 ends. Last year: $131,277 net sales."}
+];
+const LKEY="fd2130-board";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css=document.getElementById("css").textContent;
+const appSrc=document.getElementById("app").textContent;
+const headMeta=[...document.head.querySelectorAll('meta,link')].map(n=>n.outerHTML).join("\n");
+let state=JSON.parse(document.getElementById("state").textContent);
+try{const l=JSON.parse(localStorage.getItem(LKEY)||"null");if(l&&l.updated>state.updated)state=l}catch(e){}
+let api=null,timer=null,mode="local";
+
+const today=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`};
+const isLate=i=>i.st!=="done"&&i.due&&i.due<today();
+const fmtDue=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric"})};
+const ICO={
+ done:'<svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="#fff" stroke="#c8102e" stroke-width="3"/><path d="M7 15.5l5 5 11-12" fill="none" stroke="#c8102e" stroke-width="4" stroke-linecap="square"/></svg>',
+ ip:'<svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="#fff" stroke="#c8102e" stroke-width="3"/><rect x="3" y="15" width="24" height="12" fill="#c8102e"/></svg>',
+ late:'<svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1.5L29 28H1z" fill="#c8102e"/><rect x="13.3" y="9" width="3.4" height="10" fill="#fff"/><rect x="13.3" y="21.5" width="3.4" height="3.4" fill="#fff"/></svg>',
+ open:'<svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="#fff" stroke="#141414" stroke-width="3"/></svg>'
+};
+const NEXT={open:"ip",ip:"done",done:"open"};
+const LABEL={open:"Not started",ip:"In progress",done:"Done"};
+
+const row=i=>{
+ const late=isLate(i),ic=i.st==="done"?"done":i.st==="ip"?(late?"late":"ip"):(late?"late":"open");
+ return `<li class="${i.st==="done"?"done":""}" data-id="${esc(i.id)}">
+ <button class="st" type="button" data-act="cycle" aria-label="${esc(i.t)}: ${LABEL[i.st]}${late?", late":""}. Click to change.">${ICO[ic]}</button>
+ <span><span class="t">${esc(i.t)}</span>${i.d?`<span class="d">${esc(i.d)}</span>`:""}</span>
+ <span style="display:flex;align-items:flex-start"><span class="due${late?" late":""}">${i.due?(late?"Late · ":"")+fmtDue(i.due):""}</span>${i.added?`<button class="x" type="button" data-act="del" aria-label="Remove ${esc(i.t)}">×</button>`:""}</span>
+ </li>`};
+
+const render=()=>{
+ const it=state.items,done=it.filter(i=>i.st==="done").length,pct=Math.round(done/it.length*100);
+ const late=it.filter(isLate).length;
+ const lateTrain=it.filter(i=>i.sec==="train"&&isLate(i)).length;
+ const fbOpen=it.find(i=>i.id==="h1")?.st!=="done";
+ const max=Math.max(...WEEKS.map(w=>w.over));
+ const upd=new Date(state.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+ document.getElementById("root").innerHTML=`
+<header><div class="wrap"><div class="band">
+ <div><p class="kicker"><b>★</b> Famous Dave's Indy</p><h1>GM Progress Board</h1></div>
+ <div class="fields"><span>Store 2130</span><span>Week of Dec 28</span><span>Updated ${esc(upd)}</span></div>
+</div></div><div class="stripe"></div></header>
+<main class="wrap">
+ <div class="key"><b>KEY</b>
+  <span>${ICO.done}Done</span><span>${ICO.ip}In progress</span><span>${ICO.late}Late</span><span>${ICO.open}Not started</span>
+  <span id="save" role="status"></span>
+ </div>
+ <section class="top">
+  <div>
+   <h2>${late?`${late} ${late===1?"thing is":"things are"} late${lateTrain?", led by training":""}`:"Nothing is late right now"}</h2>
+   <p class="lead">${lateTrain?`${lateTrain} crew ${lateTrain===1?"member is":"members are"} behind on required courses. `:""}${fbOpen?"15 interview feedback forms are still waiting. ":""} Click any box to move it from not started to in progress to done.</p>
+   <div class="tiles">
+    <div class="tile"><div class="n">${lateTrain}</div><div class="l">Training late</div><div class="s">4 alcohol renewals Jan 20–21</div></div>
+    <div class="tile"><div class="n">24</div><div class="l">Interviews</div><div class="s">Dec 29 to Jan 1, cook and prep cook</div></div>
+    <div class="tile"><div class="n">$1,291</div><div class="l">Food over theo</div><div class="s">Week of 12/21, on $39,842 sales</div></div>
+    <div class="tile"><div class="n">16</div><div class="l">Catering leads</div><div class="s">Ready to email in January</div></div>
+   </div>
+   <div class="meter"><div class="bar" role="img" aria-label="${pct}% of tasks done"><div class="fill" style="width:${pct}%"></div></div><p>${done} of ${it.length} tasks done (${pct}%)</p></div>
+  </div>
+  <div class="side">
+   <div class="panel chart"><div class="ph"><i>★</i> Food cost gap by week <i>★</i></div><div class="pb">
+    <p style="margin:0 0 4px;font-weight:700">Down from $2,700, but back up last week</p>
+    ${WEEKS.map((w,n)=>{const p=Math.round(w.over/max*100);return `<div class="row${n===WEEKS.length-1?" last":""}${p<40?" wide":""}"><span class="wk">${w.wk}</span><span><span class="track" style="display:block"><span class="b" style="width:${Math.max(p,28)}%">$${w.over.toLocaleString()}</span></span><small>${w.pts}</small></span></div>`}).join("")}
+   </div></div>
+   <div class="panel"><div class="ph"><i>★</i> Coming up <i>★</i></div><div class="pb"><ul class="dates">
+    ${DATES.map(x=>`<li><b>${x.d}</b><span>${x.t}</span></li>`).join("")}
+   </ul></div></div>
+  </div>
+ </section>
+ <section class="secs">
+  ${SECS.map(s=>{const its=it.filter(i=>i.sec===s.k),dn=its.filter(i=>i.st==="done").length;return `<div class="sec">
+   <div class="sh"><span class="lab">${s.lab}</span><span class="grp"><span><i>★</i> ${s.grp} <i>★</i></span><span class="cnt">${dn} of ${its.length} done</span></span></div>
+   <ul class="items">${its.map(row).join("")}</ul>
+   <form class="add" data-sec="${s.k}"><input type="text" id="add-${s.k}" placeholder="Add a ${s.grp.toLowerCase()} task" aria-label="New ${s.grp} task"><input type="date" id="due-${s.k}" aria-label="Due date (optional)"><button class="go" type="submit">Add</button></form>
+  </div>`}).join("")}
+ </section>
+</main>
+<footer><div class="wrap">
+ <span class="src">From your Dec 2026 emails (training list 12/30, variance reviews 12/21 and 12/29, Period 2 schedule 12/30, ADP interview notices), your calendar, the Jan catering contact sheet and your weekly plan. Status changes are yours. <button id="inst" type="button" hidden>Install as a desktop app</button></span>
+ <span class="sig">★ Stay Famous, Indy</span>
+</div></footer>`;
+ setSave();
+ checkInstall();
+};
+
+const setSave=t=>{const e=document.getElementById("save");if(!e)return;e.textContent=t??(mode==="shared"?"Saves to your account, so it matches at work and at home":"Saving on this computer only")};
+
+const buildDoc=()=>{
+ const json=JSON.stringify(state).replace(/</g,"\\u003c");
+ return `<!DOCTYPE html>\n<html lang="en">\n<head>\n${headMeta}\n<title>${esc(document.title)}</title>\n<style id="css">${css}</style>\n</head>\n<body>\n<div id="root"></div>\n<script type="application/json" id="state">${json}<\/script>\n<script id="app">${appSrc}<\/script>\n</body>\n</html>\n`;
+};
+
+const commit=()=>{
+ state.updated=new Date().toISOString();
+ try{localStorage.setItem(LKEY,JSON.stringify(state))}catch(e){}
+ render();
+ if(!api)return;
+ setSave("Saving…");
+ clearTimeout(timer);
+ timer=setTimeout(async()=>{
+  try{await api.publish(buildDoc());try{localStorage.removeItem(LKEY)}catch(e){}}
+  catch(e){const c=e?.code||e?.message||"";if(/conflict/.test(c))return;mode="local";setSave("Couldn't save to your account. Saved on this computer.")}
+ },2500);
+};
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;
+ const id=b.closest("li").dataset.id,i=state.items.find(x=>x.id===id);if(!i)return;
+ if(b.dataset.act==="cycle")i.st=NEXT[i.st]||"open";
+ else state.items=state.items.filter(x=>x.id!==id);
+ commit();
+ document.querySelector(`li[data-id="${CSS.escape(id)}"] .st`)?.focus();
+});
+document.addEventListener("submit",e=>{
+ const f=e.target.closest("form.add");if(!f)return;e.preventDefault();
+ const s=f.dataset.sec,t=document.getElementById("add-"+s).value.trim();if(!t)return;
+ state.items.push({id:"u"+Date.now().toString(36),sec:s,t,d:"",due:document.getElementById("due-"+s).value||"",st:"open",added:true});
+ commit();
+ document.getElementById("add-"+s)?.focus();
+});
+
+let inst=null;
+const checkInstall=async()=>{
+ const b=document.getElementById("inst");if(!b||!inst?.install)return;
+ try{const s=await inst.install.state();
+  if(s==="available"){b.hidden=false;b.onclick=()=>inst.install.request().catch(()=>{})}
+  else if(s==="installed"&&inst.install.open){b.hidden=false;b.textContent="Open the desktop app";b.onclick=()=>inst.install.open().catch(()=>{})}
+ }catch(e){}
+};
+
+render();
+window.claude?.use?.("artifact").then(a=>{if(a){api=a;mode="shared";try{localStorage.removeItem(LKEY)}catch(e){};setSave()}}).catch(()=>{});
+window.claude?.use?.("desktop").then(d=>{if(d){inst=d;checkInstall()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
