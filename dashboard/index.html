@@ -30,7 +30,7 @@ h2{font:400 26px/1.1 "Alfa Slab One",Georgia,serif;margin:0 0 6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:2px solid var(--ink)}
 .tile{padding:14px 14px 12px;border-right:1px solid var(--tan);border-bottom:1px solid var(--tan);background:#fff}
 .tile:nth-child(even){background:var(--cream)}
-.tile .n{font:400 40px/1 "Alfa Slab One",Georgia,serif;color:var(--red)}
+.tile .n{font:400 40px/1 "Alfa Slab One",Georgia,serif;color:var(--red);white-space:nowrap}
 .tile .l{font-weight:800;margin-top:6px}
 .tile .s{font-size:14px;color:var(--note)}
 .meter{margin-top:16px}
@@ -191,7 +191,7 @@ const render=()=>{
    <p class="lead">${lateTrain?`${lateTrain} crew ${lateTrain===1?"member is":"members are"} behind on required courses. `:""}${fbOpen?"15 interview feedback forms are still waiting. ":"None of the 15 cook and prep cook candidates so far showed up. "} Click any box to move it from not started to in progress to done.</p>
    <div class="tiles">
     <div class="tile"><div class="n">${lateTrain}</div><div class="l">Training late</div><div class="s">4 alcohol renewals Jan 20–21</div></div>
-    <div class="tile"><div class="n">0 of 15</div><div class="l">Interviews showed</div><div class="s">No-shows so far. 9 more booked Jan 1.</div></div>
+    <div class="tile"><div class="n">0/15</div><div class="l">Showed for interviews</div><div class="s">No-shows so far. 9 more booked Jan 1.</div></div>
     <div class="tile"><div class="n">$1,291</div><div class="l">Food over theo</div><div class="s">Week of 12/21, on $39,842 sales</div></div>
     <div class="tile"><div class="n">16</div><div class="l">Catering leads</div><div class="s">Ready to email in January</div></div>
    </div>
